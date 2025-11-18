@@ -4,30 +4,55 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Flashcards Template</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <div>
-      <h1>Flashcards</h1>
-      <div>
-        <div>
-          <div>
-            <p>Front</p>
+  <body
+    class="bg-gray-100 font-sans min-h-screen flex flex-col items-center justify-center p-4"
+  >
+    <div class="w-full max-w-2xl">
+      <h1 class="text-3xl font-extrabold text-gray-900 mb-6 text-center">
+        Flashcards
+      </h1>
+      <div class="card-container mb-8">
+        <div class="card">
+          <div class="card-face card-front">
+            <p class="text-2xl font-semibold">Front</p>
           </div>
-          <div>
-            <p>Back</p>
+          <div class="card-face card-back">
+            <p class="text-2xl font-semibold">Back</p>
           </div>
         </div>
       </div>
-      <div>
-        <button><span>Back</span></button>
-        <button><span>Flip Card</span></button>
-        <button><span>Next</span></button>
+      <div
+        class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4"
+      >
+        <button
+          class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-3 px-6 rounded-xl transition duration-150 ease-in-out shadow-md"
+        >
+          <span>Back</span>
+        </button>
+        <button
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition duration-150 ease-in-out shadow-lg focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50"
+        >
+          <span>Flip Card</span>
+        </button>
+        <button
+          class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-3 px-6 rounded-xl transition duration-150 ease-in-out shadow-md"
+        >
+          <span>Next</span>
+        </button>
       </div>
-      <div>
-        <button><span>Shuffle Cards</span></button>
+      <div class="flex justify-center mt-6">
+        <button
+          class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-6 rounded-xl transition duration-150 ease-in-out shadow-md focus:outline-none focus:ring-4 focus:ring-amber-500 focus:ring-opacity-50"
+        >
+          <span>Shuffle Cards</span>
+        </button>
       </div>
-      <div>Status</div>
+      <div class="text-center mt-8 text-gray-600 text-sm font-medium">
+        Status
+      </div>
     </div>
     <script src="script.js"></script>
   </body>

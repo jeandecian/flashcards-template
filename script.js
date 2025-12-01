@@ -5,6 +5,7 @@ let isFlipped = false;
 const flashcardEl = document.getElementById("flashcard");
 const cardFrontEl = document.getElementById("card-front");
 const cardBackEl = document.getElementById("card-back");
+const statusEl = document.getElementById("status");
 
 function parseCSV(data) {
   const lines = data.trim().split("\n");
@@ -31,6 +32,9 @@ function renderCard() {
   const card = cards[currentIndex];
   cardFrontEl.querySelector("p").textContent = card.front;
   cardBackEl.querySelector("p").textContent = card.back;
+
+  const total = cards.length;
+  statusEl.textContent = `Card ${currentIndex + 1} of ${total}`;
 
   isFlipped = false;
   flashcardEl.classList.remove("is-flipped");
@@ -64,6 +68,7 @@ function shuffleCards() {
   }
   currentIndex = 0;
   renderCard();
+  statusEl.textContent += " (Shuffled)";
 }
 
 function init() {

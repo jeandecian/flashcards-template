@@ -57,6 +57,15 @@ function nextCard() {
   renderCard();
 }
 
+function shuffleCards() {
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  currentIndex = 0;
+  renderCard();
+}
+
 function init() {
   fetch("data.csv")
     .then((response) => {
@@ -71,5 +80,6 @@ function init() {
 window.prevCard = prevCard;
 window.flipCard = flipCard;
 window.nextCard = nextCard;
+window.shuffleCards = shuffleCards;
 
 window.onload = init;

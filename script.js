@@ -1,4 +1,5 @@
 let cards = [];
+let currentIndex = 0;
 let isFlipped = false;
 
 const flashcardEl = document.getElementById("flashcard");
@@ -27,12 +28,18 @@ function parseCSV(data) {
 }
 
 function renderCard() {
-  const card = cards[0];
+  const card = cards[currentIndex];
   cardFrontEl.querySelector("p").textContent = card.front;
   cardBackEl.querySelector("p").textContent = card.back;
 
   isFlipped = false;
   flashcardEl.classList.remove("is-flipped");
+}
+
+function prevCard() {
+  if (cards.length === 0) return;
+  currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+  renderCard();
 }
 
 function flipCard() {
@@ -42,6 +49,12 @@ function flipCard() {
   } else {
     flashcardEl.classList.remove("is-flipped");
   }
+}
+
+function nextCard() {
+  if (cards.length === 0) return;
+  currentIndex = (currentIndex + 1) % cards.length;
+  renderCard();
 }
 
 function init() {
@@ -55,6 +68,8 @@ function init() {
     });
 }
 
+window.prevCard = prevCard;
 window.flipCard = flipCard;
+window.nextCard = nextCard;
 
 window.onload = init;
